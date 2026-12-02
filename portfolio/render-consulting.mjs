@@ -156,18 +156,7 @@ const landingBody = `<section class="consult-hero consult-cover">
         <button type="button" aria-label="Play tour"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path class="tour-play-icon" d="M5 3.5v13l11-6.5z"/><g class="tour-pause-icon"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></g></svg></button>
         <input type="range" min="0" value="0" step="0.1" aria-label="Tour position">
       </div>
-      <figcaption>
-        <span id="tour-caption">Explore the shared workspace, sales and support tools, and the infrastructure that runs them.</span>
-        <details class="consult-tour-teaser">
-          <summary>Watch the Antalos teaser</summary>
-          <video controls playsinline preload="none" width="960" height="540" poster="/assets/tour/antalos-teaser.webp" aria-label="Antalos teaser" aria-describedby="teaser-caption">
-            <source src="/assets/tour/antalos-teaser.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="/assets/tour/antalos-teaser.vtt">
-            <a href="/assets/tour/antalos-teaser.mp4">Open the Antalos teaser</a>
-          </video>
-          <p id="teaser-caption">See Authentik sign-in, the Nextcloud workspace, and UrBackup status.</p>
-        </details>
-      </figcaption>
+      <figcaption id="tour-caption">Explore the shared workspace, sales and support tools, and the infrastructure that runs them.</figcaption>
     </figure>
     <a class="consult-scroll" href="#delivery">Scroll <span aria-hidden="true">↓</span></a>
   </div>
@@ -213,10 +202,14 @@ ${infrastructureWorkflow}
     <figure class="consult-photo"><img src="${escape(landing.evidence.image)}" alt="Rack-mounted lab hardware above an uninterruptible power supply" decoding="async"><figcaption>${escape(landing.evidence.caption)}</figcaption></figure>
   </section>
   ${block(dashboards.title, `${paragraph(dashboards.lead)}
-    <div class="dashboard-grid">${dashboardCards}</div>
-    <p class="consult-dashboard-link">${anchor(dashboards.homelable)}</p>`, 'dashboard')}
+    <div class="dashboard-grid">${dashboardCards}</div>`, 'dashboard')}
   ${block('Scope and costs', `<p>Start with one server or scope a redundant deployment around your recovery targets. I also build business sites and stores in client-owned accounts.</p>
-    <ul class="consult-links">${[[links.infrastructure[0], 'Infrastructure packages'], ['/services/web-development', 'Business websites'], ['/services/ecommerce', 'Online stores'], links.compare].map(link => `<li>${anchor(link)}</li>`).join('')}</ul>
+    <ul class="consult-links">${[
+      [links.infrastructure[0], 'Standard infrastructure', 'standard'],
+      ['/services/web-development', 'Landing pages', 'landing'],
+      ['/services/ecommerce', 'Standard online stores', 'store'],
+      ['/services/applications', 'Simple application setup', 'simple']
+    ].map(([href, label, key]) => `<li>${anchor([href, label])} · From ${money.format(pricing[key].low)}</li>`).join('')}<li>${anchor(links.compare)}</li></ul>
     <div class="consult-cta-row">${actions('calculator', 'contact')}</div>`, 'packages')}
   ${block('Questions before you start', `<div class="consult-faq">${landing.faq.map(([question, answer], index) =>
     `<details name="consult-faq"${index === 0 ? ' open' : ''}><summary>${escape(question)}</summary>${paragraph(answer)}</details>`).join('')}</div>`)}

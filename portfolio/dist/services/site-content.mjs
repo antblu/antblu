@@ -46,7 +46,6 @@ export const landing = {
 export const dashboards = {
   title: 'Inside my homelab dashboards',
   lead: 'I use Authentik to open the tools my account can access. In Grafana I check alerts, request rates, and latency. These screenshots show a point in time.',
-  homelable: ['https://homelab.antblu.net/', 'Open Homelable (sign-in required)'],
   screenshots: [
     {
       name: 'Authentik',

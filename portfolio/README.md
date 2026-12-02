@@ -43,9 +43,28 @@ and the consultation form are directory indexes under `dist/`. Nginx serves
 their canonical URLs directly and supplies the JavaScript MIME type for modules.
 The Python preview redirects directory URLs to their trailing-slash equivalents.
 
+### Service pricing
+
+The Services page lists these one-time starting prices in USD.
+
+| Package | Entry-level price | Next tier |
+| --- | --- | --- |
+| Infrastructure | Standard $2,000–$3,750 | High Availability $8,000–$15,000+ |
+| Web development | Landing Page from $625 | Business Website from $2,500 |
+| E-commerce | Standard Store from $2,500 | Custom Platform from $10,000 |
+| Application setup | Simple $500–$1,500 | Intermediate $1,500–$3,000 |
+
+Complex application setup ranges from $3,000 to $10,000+. Hosting and other
+operating costs are separate. The project brief leads to a quote based on scope.
+
+### Pricing and assistant sources
+
 - `dist/services/pricing.mjs` owns implementation ranges, hosting cost examples,
   and editable provider allowances. Rerender consulting HTML after updating a
   range to refresh the static price fallbacks.
+- When service prices change, update the Antalos Services assistant corpus and
+  reindex the changed records in the private Open WebUI knowledge base.
+  [Services RAG maintenance guide](https://github.com/antblu/antalos/tree/main/docs/services-rag#maintain-the-corpus)
 - `dist/services/applications.mjs` lists catalog modules, deployment requirements,
   edition qualifications, and upstream license links.
 - `dist/services/comparisons.mjs` lists US commercial plans, sources, verification

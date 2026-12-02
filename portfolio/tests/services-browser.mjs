@@ -225,8 +225,6 @@ try {
   assert.ok(await fallbackFonts.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const noJs = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 } });
   await noJs.goto(`${base}/services/`);
-  await noJs.getByText('Watch the Antalos teaser', { exact: true }).click();
-  assert.ok(await noJs.locator('.consult-tour-teaser video').isVisible());
   assert.ok(await noJs.locator('.consult-faq p').first().isVisible());
   await noJs.locator('.consult-faq summary').nth(1).click();
   assert.ok(await noJs.locator('.consult-faq p').nth(1).isVisible());
