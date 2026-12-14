@@ -37,4 +37,6 @@ EDUCATION
 Ensign College - Bachelor of Applied Science in Information Technology - System Administration | Expected 2027
 
 CERTIFICATES & CERTIFICATIONS
+Microsoft Certified: Azure Administrator Associate (AZ-104) - Microsoft
+CompTIA Linux+ (XK0-006) - CompTIA
 Technical Support Engineer Certificate - Ensign College
